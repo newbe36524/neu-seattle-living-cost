@@ -1,15 +1,24 @@
 # syntax=docker/dockerfile:1
-# 为什么不用 Nixpacks: 它的 nixpkgs 太旧(Node 22.11、pnpm 9),且每次构建都要重新下载工具链。
-# 这里 Node 来自基础镜像,pnpm 装在单独一层,两者只在版本变化时重做; 依赖层只在锁文件变化时重做。
+# [INTRANET-ONLY] 仅内网可用: 构建时从局域网 NAS 上的 Nexus 拉 npm 包(192.168.50.148:30451),在外网或没有这台 NAS 的环境里构建会失败。
+# 要在外网构建,传 --build-arg NPM_REGISTRY=https://registry.npmjs.org/ 。
+#
+# 来自 localcool/templates/static-site.Dockerfile(pnpm + Node 构建,nginx 提供),只改了 BUILD_SCRIPT 的默认值。
+# 不使用 BuildKit 缓存卷,也不依赖清理策略: 下载成本由 NAS 上的 Nexus 代理缓存承担,所有项目和所有构建共用它。
+# 层缓存仍然有效: 依赖层只在锁文件变化时重做。
 FROM node:24-bookworm-slim AS build
+
+# npm 源。用 IP 而不是 truenas.local: 构建容器里解析不了 mDNS 名字。
+# npm 和 pnpm 都读 npm_config_registry。锁文件里默认源的包不记录下载地址,换源不需要改锁文件。
+ARG NPM_REGISTRY=http://192.168.50.148:30451/repository/npm-proxy/
+ENV npm_config_registry=${NPM_REGISTRY}
+
 ARG PNPM_VERSION=12.18.0
 RUN npm install -g pnpm@${PNPM_VERSION}
 WORKDIR /app
 
-# 依赖层: 只复制清单文件,源码变化不会使它失效。包缓存放在 BuildKit 缓存卷里,跨构建保留。
+# 依赖层: 只复制清单文件,源码变化不会使它失效。
 COPY package.json pnpm-lock.yaml ./
-RUN --mount=type=cache,id=pnpm-store,target=/root/.local/share/pnpm/store \
-    pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile
 
 COPY . .
 # 构建脚本名。本项目的 build:nd 把 SITE_BASE 设为 /(站点在域名根路径提供),默认就用它。
