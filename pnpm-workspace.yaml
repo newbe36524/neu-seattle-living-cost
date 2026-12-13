@@ -1,0 +1,3 @@
+minimumReleaseAgeExclude:
+  - '@hagicode/hagilight-core@0.28.0'
+  - '@hagicode/hagilight@0.28.0'

@@ -15,8 +15,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
-    "@hagicode/hagilight": "0.22.0",
-    "@hagicode/hagilight-core": "0.22.0",
+    "@hagicode/hagilight": "0.28.0",
+    "@hagicode/hagilight-core": "0.28.0",
     "astro": "^7.4.13",
     "chart.js": "^4.6.1",
     "yaml": "^2.9.1"
