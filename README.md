@@ -13,12 +13,12 @@ src/
   data/categories.yaml # Cost item definitions (categories, items, periods), not tied to any one person
   data/profiles/*.yaml # One file per contributor: amount records that only reference item ids
   data/costs.ts        # Types, loading and build-time validation (no data)
-  locales/<language>/  # Site copy: common.yml (shared), pages.yml (pages), data.yml (text for cost items and contributors)
+  locales/<language>/  # Site copy: common.yml (shared), pages.yml (pages), data.yml (text for cost items and contributors), ledger.yml (index-page ledger), charts.yml (charts)
   i18n/index.ts        # Runtime loading: language list, t(), path generation
   layouts/             # Page layouts (including the language switcher and hreflang)
   components/          # Home-page ledger and other components, plus page content under components/pages/
   pages/index.astro    # Root path: HagiLight default-language transit page that redirects to /en-US/
-  pages/[lang]/        # Routes for index / costs / about; each language lives under /<language>/
+  pages/[lang]/        # Routes for index / about; each language lives under /<language>/ (the cost ledger is on the index page, old /<language>/costs URLs redirect there)
   styles/global.css    # Base styles (including dark mode)
 .github/workflows/deploy.yml   # Publishes Pages automatically on every push to main
 ```

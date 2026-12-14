@@ -12,6 +12,7 @@ Astro static site showing Seattle cost of living for NEU students. It is a child
 - `src/pages/`, `src/components/`, `src/layouts/`, `src/scripts/`, `src/styles/`: pages, UI and client scripts.
 - `scripts/gen-issue-template.mjs`: generates `.github/ISSUE_TEMPLATE/submit-data.yml`.
 - `.github/workflows/deploy.yml`: CI. Deploys to GitHub Pages on push to `main`.
+- `.gitea/workflows/sync-main.yml`: NAS job that keeps GitHub's `main` following the NAS `main` (fast-forward only).
 - `DESIGN.md`, `PRODUCT.md`, `.impeccable/design.json`: design notes.
 
 ## Commands
@@ -39,3 +40,9 @@ pnpm run build:nd         # build with SITE_BASE=/ for the root-path host
 - The site is public. Do not add real names, emails, exact addresses or lease text to data or issues.
 - Keep the redirect and routing settings in `astro.config.mjs`. The root path `/` is the HagiLight transit page and must not get an automatic redirect.
 - `node_modules/`, `dist/` and `.astro/` are git-ignored build output.
+
+## Git workflow
+
+- Workflow form: `local-hub-source` (see the `hagi:repo-workflow` skill). `origin` is the NAS hub, `github` is the public host.
+- Commit on `main`, then `git push origin main`. The hub relays it to GitHub.
+- Never push to the `github` remote directly, and never force-push.
