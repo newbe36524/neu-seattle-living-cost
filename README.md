@@ -78,7 +78,7 @@ The site offers all 10 languages supported by HagiLight: `en-US` (the default di
   (`items.<id>.label|hint`, `categories.<id>.title|description`, `profiles.<id>.contributor|area|summary|notes`).
   The key for a note is the first item id in that record's `items`; an estimate record without a note shows the generic estimate explanation.
 - Amounts are always shown in US dollars with `en-US` formatting, regardless of language.
-- Adding a language: add one entry each to the language lists in `src/i18n/index.ts` and `astro.config.mjs`, and create the three files under `src/locales/<language>/`.
+- Adding a language: add one entry each to the language lists in `src/i18n/index.ts` and `astro.config.mjs`, and create the five files (`common.yml`, `pages.yml`, `data.yml`, `ledger.yml`, `charts.yml`) under `src/locales/<language>/`.
 
 ## Deployment
 
